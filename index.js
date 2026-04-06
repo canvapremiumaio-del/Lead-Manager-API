@@ -9,9 +9,7 @@ app.use(express.json());
 app.post("/lead", async (req, res) => {
   const { name, phone, service, income, docs_ready } = req.body;
 
-  const isQualified =
-    income > 50000 &&
-    String(docs_ready).toLowerCase() === "yes";
+  const isQualified = income >= 50000 && docs_ready === true;
   const status = isQualified ? "Qualified" : "Not Qualified";
 
   const lead = { name, phone, service, income, docs_ready, status };
