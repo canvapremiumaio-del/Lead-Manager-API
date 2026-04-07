@@ -5,7 +5,9 @@ const router: IRouter = Router();
 
 router.post("/webhook/whatsapp", async (req, res) => {
   const incomingMsg: string = req.body.Body;
-  const from: string = req.body.From;
+  const from: string = (req.body.From as string)
+    .replace(/^whatsapp:\s*\+?/, "whatsapp:+")
+    .replace(/\s/g, "");
 
   console.log("Incoming WhatsApp message from:", from);
   console.log("Message:", incomingMsg);
