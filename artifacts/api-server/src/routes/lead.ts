@@ -6,7 +6,7 @@ const router: IRouter = Router();
 const GOOGLE_SHEETS_URL =
   "https://script.google.com/macros/s/AKfycbzSzNrOVXMi6JD-HvvxTvLlnk2-EJx_MpoD1G4SpgsV_pXCIzTjc97KhX_EHcTJehY6/exec";
 
-const WHATSAPP_TO = "whatsapp:+923059694651";
+const WHATSAPP_TO = "whatsapp:+923203009777";
 
 router.post("/lead", async (req, res) => {
   const { name, phone, service, income, docs_ready } = req.body;
