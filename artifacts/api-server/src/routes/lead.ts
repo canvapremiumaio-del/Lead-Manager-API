@@ -19,10 +19,11 @@ router.post("/lead", async (req, res) => {
 
   try {
     console.log("Sending to Google Sheets...");
+    const sheetsPayload = { ...lead, phone: "'" + phone };
     const response = await fetch(GOOGLE_SHEETS_URL, {
       method: "POST",
       redirect: "follow",
-      body: JSON.stringify(lead),
+      body: JSON.stringify(sheetsPayload),
     });
     console.log("Google Sheets response status:", response.status);
   } catch (err) {
