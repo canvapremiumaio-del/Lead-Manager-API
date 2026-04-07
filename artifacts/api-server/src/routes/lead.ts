@@ -3,7 +3,7 @@ import { Router, type IRouter } from "express";
 const router: IRouter = Router();
 
 const GOOGLE_SHEETS_URL =
-  "https://script.google.com/macros/s/AKfycbxDRj23k_oq_iJj4l69tS9SkeW1JhhUAmwSuDBPZB8p39gPqDul18E5mQId8ESP07Eg/exec";
+  "https://script.google.com/macros/s/AKfycbzSzNrOVXMi6JD-HvvxTvLlnk2-EJx_MpoD1G4SpgsV_pXCIzTjc97KhX_EHcTJehY6/exec";
 
 router.post("/lead", async (req, res) => {
   const { name, phone, service, income, docs_ready } = req.body;
