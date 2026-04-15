@@ -60,17 +60,28 @@ router.post("/webhook/whatsapp", async (req, res) => {
 
   const client = twilio(accountSid, authToken);
 
+  // ── Routing: two completely separate destinations ──────────────────────────
+  const userNumber  = from;            // from req.body.From  → chatbot replies
+  const adminNumber = ADMIN_NUMBER;    // hardcoded admin     → notifications only
+
   if (!sessions.has(from)) {
     sessions.set(from, { step: 0 });
   }
 
   const session = sessions.get(from)!;
 
-  const sendToUser = async (msg: string) => sendWhatsApp(client, whatsappFrom, from, msg);
+  // A) Chatbot reply → user only
+  const sendToUser = async (msg: string) => {
+    console.log(`[→ USER]  to: ${userNumber}`);
+    await client.messages.create({ from: whatsappFrom, to: userNumber, body: msg });
+  };
+
+  // B) Admin alert → admin only (NEVER to user)
   const sendToAdmin = async (msg: string) => {
+    console.log(`[→ ADMIN] to: ${adminNumber}`);
     try {
-      await sendWhatsApp(client, whatsappFrom, ADMIN_NUMBER, msg);
-      console.log("[WhatsApp] Admin notified");
+      await client.messages.create({ from: whatsappFrom, to: adminNumber, body: msg });
+      console.log("[WhatsApp] Admin notified ✓");
     } catch (err) {
       console.error("[WhatsApp] Admin notification failed:", err);
     }
