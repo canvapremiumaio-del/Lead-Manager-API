@@ -1,5 +1,6 @@
 import { Router, type IRouter } from "express";
 import twilio from "twilio";
+import leadsStore from "../leads-store";
 
 const router: IRouter = Router();
 
@@ -18,6 +19,7 @@ router.post("/lead", async (req, res) => {
 
   const lead = { name, phone, service, income, docs_ready, status };
 
+  leadsStore.push({ ...lead, created_at: new Date().toISOString() });
   console.log("Lead received:", lead);
 
   // Send to Google Sheets
