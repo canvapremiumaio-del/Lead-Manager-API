@@ -5,7 +5,7 @@ import leadsStore from "../leads-store";
 const router: IRouter = Router();
 
 const GOOGLE_SHEETS_URL =
-  "https://script.google.com/macros/s/AKfycbzSzNrOVXMi6JD-HvvxTvLlnk2-EJx_MpoD1G4SpgsV_pXCIzTjc97KhX_EHcTJehY6/exec";
+  "https://script.google.com/macros/s/AKfycbwKA0gLYSxvU39IVdF5SAZjn1q2W-ufPX5EB2gwDYf_cZzpTD0JoMkuBpLbdz0d9Lk/exec";
 
 const WHATSAPP_TO = "whatsapp:+923203009777";
 
